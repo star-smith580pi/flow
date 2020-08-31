@@ -43,6 +43,7 @@ const icons = ["🏄🏼‍♂️", "🤹‍♂️", "☕️", "🦡", "🛠", "
 
 export default function DocsetMenu() {
   const navItems = useContext(NavItemsContext);
+
   return (
     <MenuWrapper>
       {navItems
@@ -52,11 +53,11 @@ export default function DocsetMenu() {
         .map((navItem, index) => (
           <MenuItem
             key={navItem.url}
-            icon={<AppIcon>{icons[index]}</AppIcon>}
+            icon={<AppIcon>{navItem.icon}</AppIcon>}
             title={<StyledLink href={navItem.url}>{navItem.title}</StyledLink>}
           >
             <NavItemDescription>{navItem.description}</NavItemDescription>
-            <a href={navItem.docLink}>{navItem.docLinkText}</a>
+            <a href={navItem.url}>{navItem.linkText}</a>
           </MenuItem>
         ))}
     </MenuWrapper>
